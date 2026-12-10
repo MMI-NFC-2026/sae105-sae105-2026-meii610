@@ -49,8 +49,9 @@
     <section class="bande" aria-labelledby="titre-liste">
       <h2 id="titre-liste">Les prochains ateliers</h2>
       <p>Gratuits pour les adhérents, 5 € sinon. Huit places par atelier : pensez à vous inscrire.</p>
-      <ul class="cartes">
-        <li>
+      <div class="carousel">
+      <ul class="cartes carousel__container" id="carrousel-ateliers" tabindex="0" aria-label="Les prochains ateliers : faites défiler pour voir les suivants">
+        <li class="carousel__item">
           <article class="carte">
             <img src="medias/item-3-reparer-une-crevaison.webp" width="1200" height="799" alt="Deux mains travaillent avec une clé sur les rayons d’une roue" loading="lazy">
             <p class="etiquette">Débutant</p>
@@ -59,7 +60,7 @@
             <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>L’atelier, Montbéliard</p>
           </article>
         </li>
-        <li>
+        <li class="carousel__item">
           <article class="carte">
             <img src="medias/item-4-regler-ses-freins.webp" width="1200" height="675" alt="L’étrier d’un frein à disque fixé sur un cadre vert" loading="lazy">
             <p class="etiquette">Intermédiaire</p>
@@ -68,7 +69,7 @@
             <p class="carte-ligne"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>L’atelier, Montbéliard</p>
           </article>
         </li>
-        <li>
+        <li class="carousel__item">
           <article class="carte">
             <img src="medias/item-5-entretenir-sa-transmission.webp" width="1200" height="742" alt="Un pédalier, une chaîne et des outils posés sur un établi" loading="lazy">
             <p class="etiquette">Débutant</p>
@@ -78,6 +79,11 @@
           </article>
         </li>
       </ul>
+      <div class="carousel__controls">
+        <button class="carousel__button carousel__button--prev" type="button" aria-controls="carrousel-ateliers" aria-label="Atelier précédent"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+        <button class="carousel__button carousel__button--next" type="button" aria-controls="carrousel-ateliers" aria-label="Atelier suivant"><svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+      </div>
       <a class="bouton bouton-contour" href="ateliers.html">Tous les ateliers de janvier <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </section>
 
@@ -135,5 +141,6 @@
     <p class="copyright">© 2027 Clé de 15 — association loi 1901</p>
   </footer>
   <script src="js/menu.js"></script>
+  <script src="js/carrousel.js"></script>
 </body>
 </html>

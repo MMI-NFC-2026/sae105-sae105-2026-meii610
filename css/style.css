@@ -387,6 +387,69 @@ main {
   list-style: none;
 }
 
+/* Carrousel des prochains ateliers (accueil) — même principe que le TP3 :
+   flex + overflow-x + scroll-snap, boutons Précédent / Suivant en dessous */
+.carousel__container {
+  display: flex;
+  gap: var(--esp-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* place pour le contour de focus des cartes, qui sinon serait rogné */
+  padding: var(--esp-2);
+  margin: calc(var(--esp-2) * -1) calc(var(--esp-2) * -1) 0;
+  scroll-padding-inline: var(--esp-2);
+}
+
+.carousel__item {
+  flex: none;
+  width: 85%; /* sur mobile, on voit une carte et le début de la suivante */
+  scroll-snap-align: start;
+}
+
+.carousel__controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--esp-4);
+  margin: var(--esp-3) 0 var(--esp-5);
+}
+
+.carousel__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem; /* 48 px : cible tactile ≥ 44 px */
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--indigo);
+  border-radius: var(--rayon);
+  background: var(--indigo);
+  color: var(--blanc);
+  cursor: pointer;
+}
+
+.carousel__button .icone {
+  width: 1.5rem; /* 24 px, comme dans la maquette */
+  height: 1.5rem;
+}
+
+.carousel__button:hover {
+  background: var(--blanc);
+  color: var(--indigo);
+}
+
+.carousel__button:disabled {
+  border-color: var(--bordure-couleur);
+  background: var(--blanc);
+  color: var(--texte-doux);
+  cursor: default;
+}
+
+@media (min-width: 48rem) {
+  .carousel__item {
+    width: 40%; /* comme le TP3 : deux cartes et demie visibles */
+  }
+}
+
 .carte {
   position: relative;
   height: 100%;
