@@ -1,8 +1,14 @@
 // *** LIGHTBOX : photo en grand (R112, ticket #3) ***
 //
+// Source : code généré avec l'IA Claude Opus 5.5 (Anthropic), à partir du TP5 « lightbox » du cours R112
+// (même structure : <dialog>, showModal(), data-full-img lu par dataset.fullImg).
+// Prompt : la demande du client (ticket #3) collée telle quelle — « sur les fiches,
+// chaque photo peut s'ouvrir en grand, boutons précédent / suivant / fermer, légende
+// sous la photo » — avec le zip du TP5 et la consigne « comme le TP de mon prof ».
+//
 // Pages où on la voit :
-//   https://dainty-seahorse-8bc067.netlify.app/atelier-crevaison.html
-//   https://dainty-seahorse-8bc067.netlify.app/atelier-freins.html
+//   https://cle-de-15-x-minimal-technique.netlify.app/atelier-crevaison.html
+//   https://cle-de-15-x-minimal-technique.netlify.app/atelier-freins.html
 //
 // Même principe que le TP5 : un <dialog id="lightbox"> ouvert avec showModal(),
 // et un clic sur une photo qui porte l'attribut data-full-img l'ouvre en grand

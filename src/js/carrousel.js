@@ -1,7 +1,12 @@
 // *** CARROUSEL des prochains ateliers (R112) ***
 //
+// Source : code généré avec l'IA Claude Opus 5.5 (Anthropic), à partir du TP3 « carousel » du cours R112
+// (même structure : querySelector, addEventListener, scrollBy, scroll-snap).
+// Prompt : « tu peux me coder le caroussel demandé comme celui des cours de mon prof
+// [zip du TP3 fourni] et me faire le caroussel sur ma maquette figma »
+//
 // Page où on le voit :
-//   https://dainty-seahorse-8bc067.netlify.app/   (accueil, « Les prochains ateliers »)
+//   https://cle-de-15-x-minimal-technique.netlify.app/   (accueil, « Les prochains ateliers »)
 //
 // Même principe que le TP3 : le conteneur défile en CSS (scroll-snap),
 // les boutons Précédent / Suivant le font défiler d'une carte avec scrollBy().

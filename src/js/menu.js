@@ -1,8 +1,8 @@
 // *** MENU (R112) ***
 //
 // Pages où on le voit : toutes les pages du site, sur petit écran, par exemple
-//   https://dainty-seahorse-8bc067.netlify.app/
-//   https://dainty-seahorse-8bc067.netlify.app/ateliers.html
+//   https://cle-de-15-x-minimal-technique.netlify.app/
+//   https://cle-de-15-x-minimal-technique.netlify.app/ateliers.html
 //
 // Menu sur petit écran : le bouton ouvre et ferme le panneau.
 // Sans JavaScript, le menu reste simplement affiché en liste.
