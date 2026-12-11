@@ -3,7 +3,7 @@
    Couleurs relevées sur la maquette (kit n° 6)
    ========================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Public+Sans:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@600;800&family=Public+Sans:wght@400;500;700&display=swap");
 
 /* ---------- 1. Variables ---------- */
 :root {
@@ -21,7 +21,7 @@
   --blanc: #ffffff;
 
   /* Polices */
-  --police-titres: "Space Mono", ui-monospace, monospace;
+  --police-titres: "Chivo Mono", ui-monospace, monospace; /* Chivo Mono comme dans la maquette (changé avec l'IA Claude Opus 5.5) */
   --police-texte: "Public Sans", system-ui, sans-serif;
 
   /* Échelle typographique */
@@ -79,7 +79,7 @@ h2,
 h3 {
   margin: 0 0 var(--esp-4);
   font-family: var(--police-titres);
-  font-weight: 700;
+  font-weight: 800; /* Chivo Mono ExtraBold, comme Titre/H1 et Titre/H2 de la maquette */
   line-height: 1.15;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -200,7 +200,7 @@ main {
   gap: var(--esp-2);
   font-family: var(--police-titres);
   font-size: var(--taille-l);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -280,6 +280,23 @@ main {
     background: var(--encre);
     color: var(--blanc);
     overflow-y: auto;
+    animation: menu-ouverture 300ms ease-out;
+  }
+
+  /* Contrôle du défilement : tant que le menu est ouvert, la page derrière ne défile plus
+     (la classe menu-ouvert est posée sur <html> par src/js/menu.js) */
+  .js.menu-ouvert {
+    overflow: hidden;
+  }
+
+  /* Animation d'ouverture : le panneau descend en fondu
+     Source (blocage du défilement + animation) : CSS généré avec l'IA Claude Opus 5.5 (Anthropic) — prompt :
+     « aide moi » à corriger les critères R112 du menu (contrôle du défilement, animation) */
+  @keyframes menu-ouverture {
+    from {
+      opacity: 0;
+      transform: translateY(-1rem);
+    }
   }
 
   .js .menu.ouvert ul {
@@ -290,7 +307,7 @@ main {
   .js .menu.ouvert a {
     font-family: var(--police-titres);
     font-size: var(--taille-xl);
-    font-weight: 700;
+    font-weight: 800;
   }
 
   .js .menu.ouvert a[aria-current="page"] {
@@ -387,7 +404,8 @@ main {
   list-style: none;
 }
 
-/* Carrousel des prochains ateliers (accueil) — même principe que le TP3 :
+/* Source : CSS généré avec l'IA Claude Opus 5.5 (Anthropic), adapté du TP3 carousel (voir src/js/carrousel.js)
+   Carrousel des prochains ateliers (accueil) — même principe que le TP3 :
    flex + overflow-x + scroll-snap, boutons Précédent / Suivant en dessous */
 .carousel__container {
   display: flex;
@@ -468,6 +486,10 @@ main {
   object-fit: cover;
 }
 
+h3 {
+  font-weight: 600; /* Chivo Mono SemiBold, comme Titre/H3 de la maquette */
+}
+
 .carte-titre {
   margin-bottom: var(--esp-2);
 }
@@ -529,7 +551,9 @@ main {
   background: var(--fond-gris);
 }
 
-/* Encart événement (bourse aux vélos), juste sous l'accroche */
+/* Encart événement (bourse aux vélos), juste sous l'accroche
+   Source : CSS généré avec l'IA Claude Opus 5.5 (Anthropic) — prompt : la demande client n° 1 (bourse aux vélos)
+   collée telle quelle, « avec les variables de ma charte » */
 .evenement {
   padding-block: var(--esp-6);
 }
@@ -585,7 +609,7 @@ main {
   top: -0.1em;
   font-family: var(--police-titres);
   font-size: var(--taille-l);
-  font-weight: 700;
+  font-weight: 800;
   color: var(--indigo);
 }
 
@@ -613,7 +637,7 @@ main {
 .temoignage blockquote p {
   font-family: var(--police-titres);
   font-size: var(--taille-l);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -705,7 +729,8 @@ textarea {
   border-radius: var(--rayon);
 }
 
-/* ---------- 9 bis. Photo en grand (lightbox, TP5) ---------- */
+/* ---------- 9 bis. Photo en grand (lightbox, TP5) ----------
+   Source : CSS généré avec l'IA Claude Opus 5.5 (Anthropic), adapté du CSS du TP5 (voir src/js/lightbox.js) */
 /* Les photos de la fiche sont dans un bouton : clic, Entrée ou Espace les ouvrent */
 .lightbox-vignette {
   display: block;
@@ -835,7 +860,10 @@ html:has(#lightbox[open]) {
   outline-color: var(--blanc);
 }
 
+/* Pas d'animation si la personne a demandé à réduire les animations
+   (menu, photo en grand) */
 @media (prefers-reduced-motion: reduce) {
+  .js .menu.ouvert,
   #lightbox[open],
   dialog#lightbox::backdrop {
     animation: none;
@@ -907,7 +935,7 @@ html:has(#lightbox[open]) {
 .citation blockquote {
   margin: 0 0 var(--esp-3);
   font-family: var(--police-titres);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .citation blockquote p {
@@ -965,7 +993,9 @@ html:has(#lightbox[open]) {
   text-align: center;
 }
 
-/* Logos des partenaires : l'image remplit la case, comme dans la maquette */
+/* Logos des partenaires : l'image remplit la case, comme dans la maquette
+   Source (logos, vidéo, plan) : CSS généré avec l'IA Claude Opus 5.5 (Anthropic) — prompt : « j'ai rajouté la vidéo
+   dans la maquette et dans les partenaires les 4 marques, intègre les au code » */
 .partenaires li:has(img) {
   padding: 0;
   overflow: hidden;
@@ -1054,7 +1084,9 @@ html:has(#lightbox[open]) {
   margin-top: 0.25em;
 }
 
-/* ---------- 11 bis. Page 404 ---------- */
+/* ---------- 11 bis. Page 404 ----------
+   Source : CSS généré avec l'IA Claude Opus 5.5 (Anthropic) — prompt : « ajoute les nouveaux fichiers présents
+   dans la maquette figma depuis le code html » (écran 404 de la maquette) */
 .erreur {
   display: flex;
   flex-direction: column;
@@ -1123,7 +1155,7 @@ html:has(#lightbox[open]) {
   margin-bottom: var(--esp-4);
   font-family: var(--police-titres);
   font-size: var(--taille-l);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pied .logo-icone {
