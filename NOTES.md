@@ -33,7 +33,7 @@ Ce que j'ai retenu : mon prof a confirmé que le défi est bien engagé et que l
 ## L’accessibilité
 Ce que j'ai essayé : refaire entièrement la maquette, en la rendant compatible desktop et mobile (menu hamburger).
 
-Ce qui n'a pas marché : certaines parties ne sont pas encore complétées (vidéos, partenaires).
+Ce qui n'a pas marché : certaines parties n'étaient pas complétées au départ (vidéo, partenaires) ; elles sont maintenant intégrées (vidéo sans lecture automatique, logos avec texte alternatif, crédits dans les mentions légales).
 
 Ce que j'ai retenu : bien écouter le client pour obtenir un résultat satisfaisant.
 
@@ -57,3 +57,25 @@ Ce que j'ai essayé : utiliser l'IA (Claude, et Gemini en complément) à plusie
 Ce qui n'a pas marché : je n'ai pas toujours été assez précis dans mes demandes, ce qui m'a parfois fait perdre du temps à corriger ou reformuler ; j'ai aussi dû vérifier et modifier ce que l'IA produisait plutôt que de l'utiliser tel quel.
 
 Ce que j'ai retenu : l'IA est un bon outil d'aide et de gain de temps, mais elle ne remplace pas la compréhension du code ni la vérification du résultat — je dois systématiquement relire, tester et corriger ce qu'elle me donne, et être le plus précis possible dans mes demandes pour qu'elle réponde correctement à mes besoins.
+
+## Les demandes du client
+**Demande 1 — Bourse aux vélos** : encart sous l'accroche de l'accueil (date, lieu, texte, bouton vers le formulaire) et nouvel objet « Bourse aux vélos » dans le formulaire de contact, reporté aussi dans la maquette.
+
+**Demande 2 — Photo en grand (ticket #3)** : sur les deux fiches, chaque photo s'ouvre en grand dans un `<dialog>` (TP5), avec photo précédente / suivante en boucle, bouton fermer (et Échap) qui ramène au même endroit, et la légende sous la photo. État ouvert dessiné dans la maquette. Commit « closes #3 ».
+
+## Les interactions (R112)
+- **Menu** (`src/js/menu.js`) : bouton avec `aria-expanded`, fermeture par Échap ; ajout du blocage du défilement de la page quand le menu est ouvert et d'une animation d'ouverture (désactivée avec `prefers-reduced-motion`).
+- **Carrousel** (`src/js/carrousel.js`) : sur le modèle du TP3 (`scroll-snap`, `scrollBy`, largeur d'une carte calculée), boutons Précédent / Suivant grisés au début et à la fin.
+- **Photo en grand** (`src/js/lightbox.js`) : sur le modèle du TP5 (`showModal`, `data-full-img`, `dataset`).
+- Tout le JavaScript est dans `src/js/`, chaque fichier porte l'adresse des pages où on voit l'interaction.
+
+## Usages de l'IA, un par un
+Modèle : Claude Opus 5.5 (Anthropic). Le code généré porte en commentaire le modèle et le prompt.
+
+1. **Bourse aux vélos** — Question : intégrer la demande client n° 1 dans la maquette et le code. — Ce que j'ai retenu : L'ia m'a permis de d'adapter la demande par rapport au client pour un résultat satisfaisant. — Ce que j'ai vérifié moi-même : Que tout marche, que le lien ramène bien vers "Contact et adhésion".
+2. **Page 404 et formulaire de recherche** — Question : coder l'écran 404 de ma maquette. — Retenu : L'ia a sue me donner un résultat similaire a celui de ma maquette. — Vérifié : Qu'elle fonctionnent correctement.
+3. **Vidéo, logos, plan, images en WebP** — Question : intégrer les médias ajoutés dans la maquette et alléger les fichiers. — Retenu : L'ia ma directement converti les images en WebP afin de gagner du temps et elle a sue me regler des soucis que j'ai eu. — Vérifié : J'ai vérifié que toute a été bien converti que les images soient pas lourdes et la vidéo fonctionnel.
+4. **Carrousel** — Question : coder le carrousel comme dans le TP3 du prof. — Retenu : L'ia a su me donner un résultat similaire au tp que je lui ai donner. — Vérifié : Que tout fonctionne comme il m'a dit.
+5. **Photo en grand (ticket #3)** — Question : coder la demande du client comme dans le TP5. — Retenu : Pareil que pour le carrousel, je lui ai donner le tp afin qu'il me reproduise un résultat similaire. — Vérifié : Que lors du clique sur les images, s'ouvrent en grand (+ s'ouvre avec entrer/barre espace et fermer avec esc).
+6. **Relecture finale** — Question : vérifier mon site par rapport au sujet (polices de la maquette, menu, crédits, sources). — Retenu : L'ia a su me guider sur les erreurs qui rester pour les corriger afin d'avoir un rendu propre et profesionnelle. — Vérifié : Elle m'a donner des instructions pour vérifier chaque points.
+7. **GitHub Desktop** — Question : comprendre la liste des changements, les doublons et faire les commits. — Retenu : Ayant eu un problème, je lui ai donc demander de m'aider pour les commit,etc.
