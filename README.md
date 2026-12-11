@@ -20,5 +20,4 @@ Les quatre champs sont obligatoires. Complète l’adresse de ton site dès ta p
 ## Mise en ligne
 
 - Site publié sur Netlify : https://cle-de-15-x-minimal-technique.netlify.app/
-- **Nom de domaine** : je devais utiliser mon nom de domaine via le compte étudiant Infomaniak, mais le compte ne fonctionne pas : le site est donc pour l’instant à l’adresse en `.netlify.app`. Problème signalé à l’enseignant.
-- Tickets du client : tous fermés — #2 (bourse aux vélos sur l’accueil) et #3 (photo en grand sur les fiches, fermé par le commit « closes #3 »).
+- **Nom de domaine** : https://sae-105-cle-de-15.khankouian-matheo.fr/
