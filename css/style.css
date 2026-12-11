@@ -705,6 +705,143 @@ textarea {
   border-radius: var(--rayon);
 }
 
+/* ---------- 9 bis. Photo en grand (lightbox, TP5) ---------- */
+/* Les photos de la fiche sont dans un bouton : clic, Entrée ou Espace les ouvrent */
+.lightbox-vignette {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon);
+  background: none;
+  cursor: zoom-in;
+}
+
+img[data-full-img] {
+  cursor: zoom-in; /* comme le TP : on voit que la photo s'ouvre */
+}
+
+/* Le dialogue occupe tout l'écran, la photo est centrée */
+#lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--esp-7) var(--esp-4) var(--esp-5);
+  border: 0;
+  background: transparent;
+  color: var(--blanc);
+}
+
+#lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-4);
+  animation: lightbox-ouverture 600ms;
+}
+
+@keyframes lightbox-ouverture {
+  from {
+    transform: scale(0.1);
+  }
+}
+
+/* Fond assombri derrière la photo : la couleur « encre » de la charte */
+dialog#lightbox::backdrop {
+  background: var(--encre);
+  opacity: 0.95;
+  animation: lightbox-fond 600ms;
+}
+
+@keyframes lightbox-fond {
+  from {
+    opacity: 0;
+  }
+}
+
+/* La page derrière ne défile pas tant que la photo est ouverte */
+html:has(#lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-3);
+  min-height: 0;
+  margin: 0;
+}
+
+#lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--rayon);
+  cursor: zoom-out; /* un clic sur la photo agrandie la ferme */
+}
+
+.lightbox__legende {
+  max-width: 40rem;
+  font-size: var(--taille-s);
+  text-align: center;
+  color: var(--carte);
+}
+
+.lightbox__controles {
+  display: flex;
+  gap: var(--esp-4);
+}
+
+/* Boutons clairs sur fond sombre : bien visibles (contraste ≥ 3:1), 48 px */
+.lightbox__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--blanc);
+  border-radius: var(--rayon);
+  background: var(--blanc);
+  color: var(--indigo);
+  cursor: pointer;
+}
+
+.lightbox__bouton .icone {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.lightbox__bouton:hover {
+  background: var(--indigo);
+  color: var(--blanc);
+}
+
+.lightbox__bouton--fermer {
+  position: absolute;
+  top: var(--esp-4);
+  right: var(--esp-4);
+}
+
+/* Contour de focus blanc : l'indigo ne se verrait pas sur le fond sombre */
+#lightbox :focus-visible {
+  outline-color: var(--blanc);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lightbox[open],
+  dialog#lightbox::backdrop {
+    animation: none;
+  }
+}
+
 .infos {
   margin-bottom: var(--esp-6);
 }
